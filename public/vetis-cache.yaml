@@ -2,7 +2,9 @@ worker_threads: 24
 max_blocking_threads: 120
 
 server:
-  workers: 1
+  log:
+    dest: "stdout"
+    log_level: "error"
   hosts:
     - hostname: "localhost"
       root_directory: "files"
@@ -18,12 +20,16 @@ server:
         supported_alpns:
           - "h2"
       cache:
-        l1_backend:
+        provider: "oka"
+        ttl: "5m"
+        max_body_size: "50m"
+        l1_backend: 
           engine: "moka"
           max_items: 10000
-        l2_backend:
+          ttl: "30s"
+        l2_backend: 
           engine: "filesystem"
-          path: "/tmp"
+          base_dir: "/tmp"
       hooks:
         - name: "flash"
           matcher:

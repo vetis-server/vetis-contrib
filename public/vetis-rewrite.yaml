@@ -2,7 +2,6 @@ worker_threads: 24
 max_blocking_threads: 120
 
 server:
-  workers: 1
   hosts:
     - hostname: "localhost"
       root_directory: "files"
