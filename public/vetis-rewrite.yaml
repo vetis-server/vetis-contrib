@@ -17,31 +17,33 @@ server:
         supported_alpns:
           - "h2"
       hooks:
-        - name: "regex_rewrite"
+        - name: "path_regex_rewrite"
           matcher:
             type: "path"
             paths:
               - "/hello/world*"
           target: "/(hello*)/(world*)"
           replacement: "/$2/$1"
-        - name: "path_replace"
+        - name: "replace_rewrite"
           matcher:
             type: "path"
             paths:
               - "/app*"
           target: "/app/service"
           replacement: "/api"
-        - name: "strip_suffix"
+        - name: "strip_rewrite"
           matcher:
             type: "path"
             paths:
               - "/portal*"
+          mode: "suffix"
           target: "/home"
-        - name: "strip_prefix"
+        - name: "strip_rewrite"
           matcher:
             type: "path"
             paths:
               - "/home*"
+          mode: "prefix"
           target: "/home"
         - name: "flash"
           matcher:
