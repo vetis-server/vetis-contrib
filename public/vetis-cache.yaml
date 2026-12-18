@@ -5,6 +5,7 @@ server:
   log:
     dest: "stdout"
     log_level: "error"
+    format: "compact"
   hosts:
     - hostname: "localhost"
       root_directory: "files"
