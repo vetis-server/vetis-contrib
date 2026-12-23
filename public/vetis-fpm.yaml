@@ -22,5 +22,5 @@ server:
             type: "path"
             paths:
               - "/*"
-          gateway: "127.0.0.1:9000"
+          gateway: "php-fpm.sock"
           directory: "public"
